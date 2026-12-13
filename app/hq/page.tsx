@@ -41,6 +41,7 @@ export default function Dashboard() {
   const [msgFor, setMsgFor] = useState<Driver | null>(null);
   const [delayFor, setDelayFor] = useState<Driver | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [photoFor, setPhotoFor] = useState<Order | null>(null);
 
   const byId = useMemo(() => new Map(state.orders.map((o) => [o.id, o])), [state.orders]);
   const driverName = (id: string | null) => state.drivers.find((d) => d.id === id)?.name ?? '—';
@@ -238,7 +239,14 @@ export default function Dashboard() {
                   const late = isOpen(o) && deadlineOf(o).getTime() < now;
                   return (
                     <tr key={o.id} className="hover:bg-paper">
-                      <th scope="row" className="border-b border-line px-4 py-3 font-mono text-data">{o.id}</th>
+                      <th scope="row" className="border-b border-line px-4 py-3 font-mono text-data">
+                        {o.id}
+                        {o.channel === 'line' && (
+                          <span className="mt-1 block">
+                            <Chip tone="brand">LINE</Chip>
+                          </span>
+                        )}
+                      </th>
                       <td className="border-b border-line px-4 py-3 text-body">{o.sender.name}</td>
                       <td className="border-b border-line px-4 py-3 text-body">
                         {o.recipient.name}
@@ -271,6 +279,11 @@ export default function Dashboard() {
                       <td className="border-b border-line px-4 py-3">
                         <StatusChip status={o.status} />
                         {o.failReason && o.status === 'failed' && <span className="mt-1 block text-caption text-muted">{o.failReason}</span>}
+                        {o.proofPhoto && (
+                          <button type="button" onClick={() => setPhotoFor(o)} className="mt-1 block min-h-touch text-label text-brand underline">
+                            Proof photo
+                          </button>
+                        )}
                       </td>
                       <td className="border-b border-line px-2 py-3">
                         <div className="flex justify-end">
@@ -298,6 +311,10 @@ export default function Dashboard() {
 
       <OrderEditor value={editing} onClose={() => setEditing(null)} />
       <NotifyCustomer order={notifyFor} onClose={() => setNotifyFor(null)} />
+      <Modal open={!!photoFor} title={`Proof photo · ${photoFor?.id ?? ''}`} onClose={() => setPhotoFor(null)}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {photoFor?.proofPhoto && <img src={photoFor.proofPhoto} alt={`Driver's photo for ${photoFor.id}`} className="w-full rounded-md" />}
+      </Modal>
       <MessageDriver driver={msgFor} onClose={() => setMsgFor(null)} />
       <DelayDriver driver={delayFor} onClose={() => setDelayFor(null)} />
     </div>

@@ -1,5 +1,5 @@
 export type Status = 'received' | 'scheduled' | 'on_route' | 'delivered' | 'failed';
-export type Channel = 'photo' | 'type' | 'call' | 'form' | 'manual';
+export type Channel = 'photo' | 'type' | 'call' | 'form' | 'manual' | 'line';
 
 export const SIZES = ['60', '80', '100', '120', '140', '160'] as const;
 export type Size = (typeof SIZES)[number];
@@ -29,6 +29,10 @@ export type Order = {
   failReason?: string;
   deliveredAt?: string;
   history: { at: string; text: string }[];
+  /** Set when the order came from the real LINE chatbot: its reference on the server (e.g. L-1001). */
+  lineRef?: string;
+  /** Small proof photo the driver took (JPEG data URL). */
+  proofPhoto?: string;
   /** Position on the demo map, 0–100. Replace with real lat/lng from geocoding. */
   x: number;
   y: number;

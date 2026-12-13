@@ -6,11 +6,18 @@ export type MapRoute = {
   stops: { id: string; x: number; y: number; done: boolean; current?: boolean; failed?: boolean }[];
 };
 
+/** Highlight the way from the driver's position to one stop; the rest of the route fades. */
+export type MapNav = { from: { x: number; y: number }; toId: string };
+
 /**
  * Schematic map drawn in SVG from the demo coordinates (0–100).
  * Swap for a real map (Google Maps, Mapbox, MapLibre) when you connect geocoding.
  */
-export function RouteMap({ routes, className = '', title = 'Route map' }: { routes: MapRoute[]; className?: string; title?: string }) {
+export function RouteMap({ routes, className = '', title = 'Route map', nav }: { routes: MapRoute[]; className?: string; title?: string; nav?: MapNav }) {
+  const target = nav ? routes.flatMap((r) => r.stops).find((s) => s.id === nav.toId) : undefined;
+  // Follow the streets: across first, then up or down.
+  const navPath = nav && target ? `M${nav.from.x} ${nav.from.y} L${target.x} ${nav.from.y} L${target.x} ${target.y}` : '';
+
   return (
     <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" role="img" aria-label={title} className={`block bg-sunken ${className}`}>
       {/* streets */}
@@ -25,7 +32,22 @@ export function RouteMap({ routes, className = '', title = 'Route map' }: { rout
         const d = pts.map((p, i) => `${i ? 'L' : 'M'}${p.x} ${p.y}`).join(' ');
         return (
           <g key={r.label}>
-            <path d={d} fill="none" stroke={`rgb(var(--route-${r.color}))`} strokeWidth="1.4" strokeLinejoin="round" strokeLinecap="round" opacity="0.9" />
+            <path
+              d={d}
+              fill="none"
+              stroke={`rgb(var(--route-${r.color}))`}
+              strokeWidth={navPath ? 0.8 : 1.4}
+              strokeDasharray={navPath ? '1 2' : undefined}
+              strokeLinejoin="round"
+              strokeLinecap="round"
+              opacity={navPath ? 0.5 : 0.9}
+            />
+            {navPath && r.stops.some((s) => s.id === nav?.toId) && (
+              <>
+                <path d={navPath} fill="none" stroke="rgb(var(--brand))" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" />
+                {target && <circle cx={target.x} cy={target.y} r="5.2" fill="none" stroke="rgb(var(--brand))" strokeWidth="0.9" />}
+              </>
+            )}
             {r.stops.map((s, i) => (
               <g key={s.id}>
                 <circle
@@ -49,6 +71,8 @@ export function RouteMap({ routes, className = '', title = 'Route map' }: { rout
       <text x={DEPOT.x} y={DEPOT.y + 8} textAnchor="middle" fontSize="2.8" fontWeight="600" fill="rgb(var(--ink))" fontFamily="IBM Plex Sans, sans-serif">
         Depot
       </text>
+      {/* driver's position (last finished stop, or the depot) */}
+      {navPath && nav && <circle cx={nav.from.x} cy={nav.from.y} r="2.4" fill="rgb(var(--brand))" stroke="rgb(var(--surface))" strokeWidth="1" />}
     </svg>
   );
 }
