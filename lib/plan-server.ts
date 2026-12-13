@@ -41,7 +41,7 @@ export async function loadPlan() {
   return {
     plan: await readJson(PLAN),
     input: await readJson(INPUT),
-    version: `v2-${await savedAt(INPUT)}-${await savedAt(PLAN)}`,
+    version: `v3-${await savedAt(INPUT)}-${await savedAt(PLAN)}`,
     error,
   };
 }

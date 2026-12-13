@@ -1,12 +1,11 @@
 'use client';
 
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
 import { Button, IconButton } from '@/components/Button';
 import { Input, Select, Textarea } from '@/components/Field';
-import { Icon, type IconName } from '@/components/Icon';
-import { Logo } from '@/components/Logo';
+import { HqNav } from '@/components/HqNav';
+import { Icon } from '@/components/Icon';
 import { Modal } from '@/components/Modal';
 import { OrderForm, draftFromOrder, draftToOrder, emptyDraft, validate, type Draft } from '@/components/OrderForm';
 import { RouteMap } from '@/components/RouteMap';
@@ -86,18 +85,7 @@ export default function Dashboard() {
 
   return (
     <div className="flex min-h-screen flex-wrap bg-paper">
-      {/* Side nav: stacks on top on narrow screens */}
-      <nav aria-label="HQ" className="flex flex-[1_1_220px] flex-col gap-1 border-b border-line bg-surface p-4 lg:max-w-[240px] lg:border-b-0 lg:border-r">
-        <div className="mb-4 px-2">
-          <Logo size={28} label="HQ" />
-        </div>
-        <div className="flex flex-wrap gap-1 lg:flex-col">
-          <NavItem href="#overview" icon="grid" label="Overview" active />
-          <NavItem href="#orders" icon="box" label="Orders" />
-          <NavItem href="#routes" icon="route" label="Routes" />
-          <NavItem href="#drivers" icon="users" label="Drivers" />
-          <NavItem href="/hq/plan" icon="route" label="Pickup plan" />
-        </div>
+      <HqNav page="dashboard">
         <div className="mt-auto flex flex-wrap gap-1 pt-4 lg:flex-col">
           <button
             type="button"
@@ -116,7 +104,7 @@ export default function Dashboard() {
             <Icon name="logout" size={18} /> Sign out
           </button>
         </div>
-      </nav>
+      </HqNav>
 
       <main className="min-w-0 flex-[999_1_560px] p-4 lg:p-8">
         {/* Top bar */}
@@ -320,14 +308,6 @@ export default function Dashboard() {
       <MessageDriver driver={msgFor} onClose={() => setMsgFor(null)} />
       <DelayDriver driver={delayFor} onClose={() => setDelayFor(null)} />
     </div>
-  );
-}
-
-function NavItem({ href, icon, label, active }: { href: string; icon: IconName; label: string; active?: boolean }) {
-  return (
-    <Link href={href} className={`flex min-h-touch items-center gap-3 rounded-md px-3 text-body ${active ? 'bg-brand-tint font-semibold text-brand' : 'text-ink hover:bg-sunken'}`}>
-      <Icon name={icon} /> {label}
-    </Link>
   );
 }
 

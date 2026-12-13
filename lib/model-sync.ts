@@ -27,6 +27,7 @@ export function fromModel({ version, input, plan }: ModelData): Partial<State> |
       shiftLog: [],
       delayMin: 0,
       routeSentAt: null,
+      plannedMin: plan.routes.find((r: Row) => r.driver_id === s.driver_id)?.estimated_duration_min,
       lat: s.current_lat ?? undefined,
       lng: s.current_lng ?? undefined,
     };

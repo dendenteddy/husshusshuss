@@ -53,6 +53,8 @@ export type Driver = {
   clockedInAt: string | null;
   shiftLog: { in: string; out: string | null }[];
   delayMin: number;
+  /** Length of today's planned route in minutes, from the model. */
+  plannedMin?: number;
   /** Where the truck starts, when known. */
   lat?: number;
   lng?: number;
