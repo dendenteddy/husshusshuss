@@ -30,6 +30,7 @@ export default function Scan() {
   const [reason, setReason] = useState('');
   const [note, setNote] = useState('');
   const [reasonError, setReasonError] = useState('');
+  const [photo, setPhoto] = useState<string | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
 
@@ -38,6 +39,15 @@ export default function Scan() {
   }, [ready, state.session.driver, router]);
 
   useEffect(() => () => streamRef.current?.getTracks().forEach((t) => t.stop()), []);
+
+  // "Update status" on the route screen opens this page with the camera already on.
+  const autoStarted = useRef(false);
+  useEffect(() => {
+    if (!ready || !me || autoStarted.current || params.get('camera') !== '1') return;
+    autoStarted.current = true;
+    startCamera();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, me]);
 
   const order = state.orders.find((o) => o.id === found);
   const mine = order && order.driverId === me?.id;
@@ -53,23 +63,27 @@ export default function Scan() {
     setLookupError('');
     setFailing(false);
     setReason('');
+    if (o.id !== found) setPhoto(null);
     setFound(o.id);
     setCode(o.id);
   }
 
   async function startCamera() {
+    // The live camera works in every modern browser (for the proof photo).
+    // QR scanning needs BarcodeDetector (Chrome on Android); elsewhere the driver picks or types the code.
     const BD = (window as unknown as { BarcodeDetector?: new (o: { formats: string[] }) => Detector }).BarcodeDetector;
-    if (!BD || !navigator.mediaDevices?.getUserMedia) {
+    if (!navigator.mediaDevices?.getUserMedia) {
       setCamera('unsupported');
       return;
     }
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } } });
       streamRef.current = stream;
       setCamera('on');
       const v = videoRef.current!;
       v.srcObject = stream;
-      await v.play();
+      await v.play().catch(() => {});
+      if (!BD) return;
       const det = new BD({ formats: ['qr_code', 'code_128'] });
       const tick = async () => {
         if (!streamRef.current) return;
@@ -95,9 +109,23 @@ export default function Scan() {
     setCamera('off');
   }
 
+  /** Proof photo, kept small (640px JPEG) so it fits in the demo's browser storage. */
+  function takePhoto() {
+    const v = videoRef.current;
+    if (!v || !v.videoWidth) return;
+    const scale = Math.min(1, 640 / Math.max(v.videoWidth, v.videoHeight));
+    const c = document.createElement('canvas');
+    c.width = Math.round(v.videoWidth * scale);
+    c.height = Math.round(v.videoHeight * scale);
+    c.getContext('2d')!.drawImage(v, 0, 0, c.width, c.height);
+    setPhoto(c.toDataURL('image/jpeg', 0.6));
+    stopCamera();
+    toast('Photo added');
+  }
+
   function delivered() {
     if (!order) return;
-    markDelivered(order.id);
+    markDelivered(order.id, photo ?? undefined);
     toast(`${order.id} delivered. Customer notified.`);
     router.push('/driver');
   }
@@ -105,7 +133,7 @@ export default function Scan() {
   function failed() {
     if (!order) return;
     if (!reason) return setReasonError('Choose a reason.');
-    markFailed(order.id, note.trim() ? `${reason} (${note.trim()})` : reason);
+    markFailed(order.id, note.trim() ? `${reason} (${note.trim()})` : reason, photo ?? undefined);
     toast(`${order.id} marked for return to warehouse`, 'info');
     router.push('/driver');
   }
@@ -119,7 +147,7 @@ export default function Scan() {
         <Link href="/driver" aria-label="Back to route" className="flex h-14 w-14 items-center justify-center rounded-md hover:bg-sunken">
           <Icon name="back" size={24} />
         </Link>
-        <h1 className="text-heading">Scan parcel</h1>
+        <h1 className="text-heading">Update status</h1>
       </header>
 
       <main className="flex flex-col gap-4 p-4">
@@ -133,8 +161,23 @@ export default function Scan() {
             <div className="relative">
               <video ref={videoRef} playsInline muted className="aspect-square w-full object-cover" />
               <div className="pointer-events-none absolute inset-12 rounded-lg border-4 border-accent" />
-              <Button variant="secondary" className="absolute bottom-4 left-1/2 -translate-x-1/2" onClick={stopCamera}>
-                Stop camera
+              <p className="absolute inset-x-4 top-4 rounded-md bg-ink/80 px-3 py-2 text-center text-body">
+                {order ? 'Take a photo of the parcel or slip as proof.' : 'Point at the QR code on the slip, or take a photo.'}
+              </p>
+              <div className="absolute inset-x-0 bottom-4 flex items-center justify-center gap-4">
+                <Button variant="secondary" onClick={stopCamera}>
+                  Close
+                </Button>
+                <button type="button" onClick={takePhoto} aria-label="Take photo" className="h-20 w-20 rounded-full border-4 border-ink bg-white shadow-[0_0_0_3px_white]" />
+              </div>
+            </div>
+          ) : photo ? (
+            <div className="flex flex-col gap-3 p-4">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={photo} alt="Proof photo" className="w-full rounded-md object-cover" />
+              <video ref={videoRef} className="hidden" />
+              <Button variant="secondary" size="lg" icon="camera" onClick={() => { setPhoto(null); startCamera(); }}>
+                Retake photo
               </Button>
             </div>
           ) : (
@@ -143,10 +186,10 @@ export default function Scan() {
               <Icon name="qr" size={48} />
               <p className="text-body-lg">
                 {camera === 'unsupported'
-                  ? 'Camera scanning isn’t supported in this browser. Type the code below.'
+                  ? 'The camera isn’t available in this browser. Type the code below.'
                   : camera === 'denied'
                     ? 'Camera access was blocked. Allow it in settings, or type the code below.'
-                    : 'Point the camera at the QR code on the slip.'}
+                    : 'Scan the QR code on the slip, or take a proof photo.'}
               </p>
               <button type="button" onClick={startCamera} className="flex min-h-touch-driver w-full items-center justify-center gap-2 rounded-md bg-accent text-body-lg font-semibold text-on-accent">
                 <Icon name="camera" /> Open camera
