@@ -133,7 +133,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         const data = await (await fetch('/api/plan', { cache: 'no-store' })).json();
         if (!data || data.error || data.version === stateRef.current.planVersion) return;
         const next = fromModel(data);
-        if (next) setState((s) => ({ ...s, ...next }));
+        if (next) setState((s) => ({ ...s, ...keepLineOrders(s, next) }));
       } catch {} // keep what is on screen and try again
     };
     sync();
@@ -337,6 +337,17 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   }, [hqSignedIn, actions]);
 
   return <StoreContext.Provider value={{ state, ready, ...actions }}>{children}</StoreContext.Provider>;
+}
+
+/** Keeps real LINE chatbot orders (claimed only once on the server) when the data file reloads. */
+function keepLineOrders(s: State, next: Partial<State>): Partial<State> {
+  const line = s.orders.filter((o) => o.lineRef);
+  return {
+    ...next,
+    orders: [...(next.orders ?? []), ...line.map((o) => ({ ...o, driverId: null, status: o.status === 'scheduled' ? ('received' as const) : o.status }))],
+    // Never go back, so new order numbers don't reuse ones already given to customers.
+    seq: Math.max(s.seq, next.seq ?? 0),
+  };
 }
 
 function openStop(s: State, orderId: string) {
