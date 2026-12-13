@@ -1,9 +1,10 @@
-// Server only: re-runs the model when data/my_input.json is saved.
-// Local development only: it needs the .venv folder on this computer.
+// Server only. On this computer it re-runs the model (using .venv) when data/my_input.json is saved.
 import { execFile } from 'child_process';
 import { readFile, stat } from 'fs/promises';
 import path from 'path';
 import { promisify } from 'util';
+import bundledInput from '@/data/my_input.json';
+import bundledPlan from '@/output/plan.json';
 
 export const INPUT = path.join('data', 'my_input.json');
 const PLAN = path.join('output', 'plan.json');
@@ -24,7 +25,6 @@ const readJson = async (file: string) => {
 
 /** Runs the model if the input file was saved after the current plan was made. */
 async function replanIfChanged() {
-  if (process.env.NODE_ENV === 'production') return;
   const input = await savedAt(INPUT);
   if (!running && input > lastRun && input > (await savedAt(PLAN))) {
     lastRun = input;
@@ -37,6 +37,10 @@ async function replanIfChanged() {
 }
 
 export async function loadPlan() {
+  // Deployed (Vercel): Python isn't run there, so show the data and plan that were uploaded.
+  if (process.env.NODE_ENV === 'production') {
+    return { plan: bundledPlan, input: bundledInput, version: `v3-${bundledPlan.routes[0]?.id}`, error: '' };
+  }
   await replanIfChanged();
   return {
     plan: await readJson(PLAN),
