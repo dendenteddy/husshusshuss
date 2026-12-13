@@ -193,7 +193,12 @@ def optimize(vehicles, driver_shifts, orders, now=None, depot=None, time_limit_s
             stops.append({"id": str(uuid.uuid4()), "route_id": route_id, "order_id": j["order"]["id"],
                           "sequence_number": seq, "stop_type": kind,
                           "planned_arrival_at": _iso(now + timedelta(seconds=t)),
-                          "actual_arrival_at": None, "status": "pending"})
+                          "actual_arrival_at": None, "status": "pending",
+                          # display fields, not DB columns
+                          "_tracking_code": j["order"].get("tracking_code"),
+                          "_address": j["order"].get(f"{kind}_address"),
+                          "_boxes": j["order"]["box_count"], "_on_board": load,
+                          "_deadline_at": _iso(_ts(j["order"]["deadline_at"]))})
             idx = sol.Value(rt.NextVar(idx))
         s, veh = f["shift"], f["vehicle"]
         routes.append({"id": route_id, "route_date": (now + timedelta(seconds=start_t)).date().isoformat(),

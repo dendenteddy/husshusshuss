@@ -1,0 +1,22 @@
+{
+  "now": "2026-12-14T00:00:00Z",
+  "vehicles": [
+    {"id": "v1", "plate_number": "TRUCK-1", "max_box_capacity": 50, "status": "available"}
+  ],
+  "driver_shifts": [
+    {"id": "s1", "driver_id": "d1", "vehicle_id": "v1", "status": "active",
+     "clock_in_at": "2026-12-14T00:00:00Z", "max_hours": 8.0,
+     "current_lat": 35.6812, "current_lng": 139.7671}
+  ],
+  "orders": [
+    {"id": "o1", "tracking_code": "TT-1", "status": "confirmed", "box_count": 10,
+     "pickup_lat": 35.6896, "pickup_lng": 139.7006, "dropoff_lat": 35.6580, "dropoff_lng": 139.7016,
+     "deadline_at": "2026-12-14T03:00:00Z"},
+    {"id": "o2", "tracking_code": "TT-2", "status": "confirmed", "box_count": 5,
+     "pickup_lat": 35.7295, "pickup_lng": 139.7109, "dropoff_lat": 35.7141, "dropoff_lng": 139.7774,
+     "deadline_at": "2026-12-14T05:00:00Z"},
+    {"id": "o3", "tracking_code": "TT-3", "status": "confirmed", "box_count": 8,
+     "pickup_lat": 35.6285, "pickup_lng": 139.7388, "dropoff_lat": 35.6467, "dropoff_lng": 139.7101,
+     "deadline_at": "2026-12-14T06:00:00Z"}
+  ]
+}

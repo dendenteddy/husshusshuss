@@ -27,6 +27,10 @@ def main():
     plan = optimize(data["vehicles"], data["driver_shifts"], data["orders"],
                     now=data.get("now"), depot=data.get("depot"), time_limit_s=args.time_limit)
 
+    names = {u["id"]: u.get("name") for u in data.get("users", [])}
+    for r in plan["routes"]:
+        r["_driver_name"] = names.get(r["driver_id"]) or r["driver_id"]
+
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     with open(args.out, "w") as f:
         json.dump(plan, f, indent=2, ensure_ascii=False)

@@ -805,5 +805,27 @@
       "status": "draft",
       "created_at": "2026-12-13T22:00:00Z"
     }
+  ],
+  "users": [
+    {
+      "id": "6b0d549b-6f03-675a-1600-a35a099950d8",
+      "role": "driver",
+      "name": "Sato"
+    },
+    {
+      "id": "8d116ece-1738-f7d9-3d9c-172411e20b8f",
+      "role": "driver",
+      "name": "Suzuki"
+    },
+    {
+      "id": "90c192cf-d3ac-94af-0f21-ddb66cad4a26",
+      "role": "driver",
+      "name": "Takahashi"
+    },
+    {
+      "id": "a170b338-3926-3059-f28c-105d1fb17c23",
+      "role": "driver",
+      "name": "Tanaka"
+    }
   ]
 }
