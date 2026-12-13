@@ -39,7 +39,7 @@ export default function DriverHome() {
   const next = open[0];
   const notStarted = open.some((o) => o.status === 'scheduled');
   const hqMsgs = state.messages.filter((m) => m.channel === 'Driver' && m.to === me.id).slice(-2).reverse();
-  const hours = me.clockedInAt ? (Date.now() - new Date(me.clockedInAt).getTime()) / 3600e3 : 0;
+  const hours = me.clockedInAt ? Math.max(0, (Date.now() - new Date(me.clockedInAt).getTime()) / 3600e3) : 0;
   // Which stop the map shows the way to: the one the driver tapped, else the next stop.
   const navStop = open.find((o) => o.id === navId) ?? next;
   // Driver's position on the demo map: the last finished stop, or the depot. Swap for GPS.
