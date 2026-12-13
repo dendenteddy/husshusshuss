@@ -77,7 +77,8 @@ export default function Dashboard() {
       return {
         color: d.route,
         label: d.id,
-        stops: stops.map((o) => ({ id: o.id, x: o.x, y: o.y, done: !isOpen(o), failed: o.status === 'failed', current: o.id === next?.id })),
+        start: d.lat !== undefined && d.lng !== undefined ? { lat: d.lat, lng: d.lng } : undefined,
+        stops: stops.map((o) => ({ id: o.id, x: o.x, y: o.y, lat: o.lat, lng: o.lng, done: !isOpen(o), failed: o.status === 'failed', current: o.id === next?.id })),
       };
     });
 
@@ -174,7 +175,7 @@ export default function Dashboard() {
                 })}
               </div>
             </div>
-            <RouteMap routes={mapRoutes} className="min-h-[360px] w-full flex-1" title="Map of today's routes" />
+            <RouteMap routes={mapRoutes} className="min-h-[520px] w-full flex-1" title="Map of today's routes" />
           </section>
 
           <section id="drivers" className="flex flex-col gap-3">

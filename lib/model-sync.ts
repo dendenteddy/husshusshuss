@@ -27,6 +27,8 @@ export function fromModel({ version, input, plan }: ModelData): Partial<State> |
       shiftLog: [],
       delayMin: 0,
       routeSentAt: null,
+      lat: s.current_lat ?? undefined,
+      lng: s.current_lng ?? undefined,
     };
   });
 
@@ -76,6 +78,8 @@ export function fromModel({ version, input, plan }: ModelData): Partial<State> |
       status: driverId ? 'scheduled' : 'received',
       driverId,
       history: [{ at: new Date().toISOString(), text: 'Loaded from data file' }],
+      lat: o.dropoff_lat ?? undefined,
+      lng: o.dropoff_lng ?? undefined,
       x: typeof o.dropoff_lng === 'number' ? scale(o.dropoff_lng, lngs) : 50,
       y: typeof o.dropoff_lat === 'number' ? 100 - scale(o.dropoff_lat, lats) : 50,
     };

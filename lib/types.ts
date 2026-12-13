@@ -33,6 +33,9 @@ export type Order = {
   lineRef?: string;
   /** Small proof photo the driver took (JPEG data URL). */
   proofPhoto?: string;
+  /** Real drop-off coordinates, when known. */
+  lat?: number;
+  lng?: number;
   /** Position on the demo map, 0–100. Replace with real lat/lng from geocoding. */
   x: number;
   y: number;
@@ -50,6 +53,9 @@ export type Driver = {
   clockedInAt: string | null;
   shiftLog: { in: string; out: string | null }[];
   delayMin: number;
+  /** Where the truck starts, when known. */
+  lat?: number;
+  lng?: number;
   routeSentAt: string | null;
 };
 

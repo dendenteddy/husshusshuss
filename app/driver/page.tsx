@@ -116,7 +116,7 @@ export default function DriverHome() {
           <RouteMap
             className="aspect-[4/3] w-full"
             title={navStop ? `Your route, showing the way to stop ${stops.indexOf(navStop) + 1}` : 'Your route'}
-            routes={[{ color: me.route, label: me.id, stops: stops.map((o) => ({ id: o.id, x: o.x, y: o.y, done: o.status === 'delivered' || o.status === 'failed', failed: o.status === 'failed', current: o.id === next?.id })) }]}
+            routes={[{ color: me.route, label: me.id, start: me.lat !== undefined && me.lng !== undefined ? { lat: me.lat, lng: me.lng } : undefined, stops: stops.map((o) => ({ id: o.id, x: o.x, y: o.y, lat: o.lat, lng: o.lng, done: o.status === 'delivered' || o.status === 'failed', failed: o.status === 'failed', current: o.id === next?.id })) }]}
             nav={navStop ? { from: here, toId: navStop.id } : undefined}
           />
           {navStop && (

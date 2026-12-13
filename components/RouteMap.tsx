@@ -1,9 +1,12 @@
 import { DEPOT } from '@/lib/data';
+import { SatelliteMap } from './SatelliteMap';
 
 export type MapRoute = {
   color: 1 | 2 | 3 | 4;
   label: string;
-  stops: { id: string; x: number; y: number; done: boolean; current?: boolean; failed?: boolean }[];
+  stops: { id: string; x: number; y: number; lat?: number; lng?: number; done: boolean; current?: boolean; failed?: boolean }[];
+  /** Where the truck starts, when real coordinates are known. */
+  start?: { lat: number; lng: number };
 };
 
 /** Highlight the way from the driver's position to one stop; the rest of the route fades. */
@@ -17,6 +20,11 @@ export function RouteMap({ routes, className = '', title = 'Route map', nav }: {
   const target = nav ? routes.flatMap((r) => r.stops).find((s) => s.id === nav.toId) : undefined;
   // Follow the streets: across first, then up or down.
   const navPath = nav && target ? `M${nav.from.x} ${nav.from.y} L${target.x} ${nav.from.y} L${target.x} ${target.y}` : '';
+
+  // Real coordinates (from the model's data) get the satellite map; demo data keeps the drawn one.
+  if (routes.some((r) => r.stops.some((s) => typeof s.lat === 'number'))) {
+    return <SatelliteMap routes={routes} className={className} title={title} navToId={nav?.toId} />;
+  }
 
   return (
     <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" role="img" aria-label={title} className={`block bg-sunken ${className}`}>
