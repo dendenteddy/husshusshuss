@@ -1,22 +1,59 @@
 {
   "now": "2026-12-14T00:00:00Z",
+  "users": [
+    {"id": "d1", "role": "driver", "name": "Sato"},
+    {"id": "d2", "role": "driver", "name": "Suzuki"},
+    {"id": "d3", "role": "driver", "name": "Takahashi"},
+    {"id": "d4", "role": "driver", "name": "Tanaka"}
+  ],
   "vehicles": [
-    {"id": "v1", "plate_number": "TRUCK-1", "max_box_capacity": 50, "status": "available"}
+    {"id": "v1", "plate_number": "TRUCK-1", "max_box_capacity": 50, "status": "available"},
+    {"id": "v2", "plate_number": "TRUCK-2", "max_box_capacity": 50, "status": "available"},
+    {"id": "v3", "plate_number": "TRUCK-3", "max_box_capacity": 50, "status": "available"},
+    {"id": "v4", "plate_number": "TRUCK-4", "max_box_capacity": 50, "status": "available"}
   ],
   "driver_shifts": [
-    {"id": "s1", "driver_id": "d1", "vehicle_id": "v1", "status": "active",
-     "clock_in_at": "2026-12-14T00:00:00Z", "max_hours": 8.0,
-     "current_lat": 35.6812, "current_lng": 139.7671}
+    {"id": "s1", "driver_id": "d1", "vehicle_id": "v1", "status": "active", "clock_in_at": "2026-12-14T00:00:00Z", "max_hours": 4.1, "current_lat": 35.6812, "current_lng": 139.7671},
+    {"id": "s2", "driver_id": "d2", "vehicle_id": "v2", "status": "active", "clock_in_at": "2026-12-14T00:00:00Z", "max_hours": 4.1, "current_lat": 35.6628, "current_lng": 139.7314},
+    {"id": "s3", "driver_id": "d3", "vehicle_id": "v3", "status": "active", "clock_in_at": "2026-12-14T00:00:00Z", "max_hours": 4.1, "current_lat": 35.6285, "current_lng": 139.7388},
+    {"id": "s4", "driver_id": "d4", "vehicle_id": "v4", "status": "active", "clock_in_at": "2026-12-14T00:00:00Z", "max_hours": 4.1, "current_lat": 35.6339, "current_lng": 139.7157}
   ],
   "orders": [
-    {"id": "o1", "tracking_code": "TT-1", "status": "confirmed", "box_count": 10,
-     "pickup_lat": 35.6896, "pickup_lng": 139.7006, "dropoff_lat": 35.6580, "dropoff_lng": 139.7016,
-     "deadline_at": "2026-12-14T03:00:00Z"},
-    {"id": "o2", "tracking_code": "TT-2", "status": "confirmed", "box_count": 5,
-     "pickup_lat": 35.7295, "pickup_lng": 139.7109, "dropoff_lat": 35.7141, "dropoff_lng": 139.7774,
-     "deadline_at": "2026-12-14T05:00:00Z"},
-    {"id": "o3", "tracking_code": "TT-3", "status": "confirmed", "box_count": 8,
-     "pickup_lat": 35.6285, "pickup_lng": 139.7388, "dropoff_lat": 35.6467, "dropoff_lng": 139.7101,
-     "deadline_at": "2026-12-14T06:00:00Z"}
+    {"id": "o1", "tracking_code": "TT-1", "status": "confirmed", "box_count": 6, "pickup_address": "Shinagawa", "pickup_lat": 35.6285, "pickup_lng": 139.7388, "dropoff_address": "Roppongi", "dropoff_lat": 35.6628, "dropoff_lng": 139.7314, "deadline_at": "2026-12-14T06:00:00Z"},
+    {"id": "o2", "tracking_code": "TT-2", "status": "confirmed", "box_count": 10, "pickup_address": "Meguro", "pickup_lat": 35.6339, "pickup_lng": 139.7157, "dropoff_address": "Ginza", "dropoff_lat": 35.6717, "dropoff_lng": 139.765, "deadline_at": "2026-12-14T06:00:00Z"},
+    {"id": "o3", "tracking_code": "TT-3", "status": "confirmed", "box_count": 5, "pickup_address": "Ebisu", "pickup_lat": 35.6467, "pickup_lng": 139.7101, "dropoff_address": "Asakusa", "dropoff_lat": 35.7148, "dropoff_lng": 139.7967, "deadline_at": "2026-12-14T07:00:00Z"},
+    {"id": "o4", "tracking_code": "TT-4", "status": "confirmed", "box_count": 10, "pickup_address": "Roppongi", "pickup_lat": 35.6628, "pickup_lng": 139.7314, "dropoff_address": "Meguro", "dropoff_lat": 35.6339, "dropoff_lng": 139.7157, "deadline_at": "2026-12-14T06:00:00Z"},
+    {"id": "o5", "tracking_code": "TT-5", "status": "confirmed", "box_count": 4, "pickup_address": "Ueno", "pickup_lat": 35.7141, "pickup_lng": 139.7774, "dropoff_address": "Roppongi", "dropoff_lat": 35.6628, "dropoff_lng": 139.7314, "deadline_at": "2026-12-14T08:00:00Z"},
+    {"id": "o6", "tracking_code": "TT-6", "status": "confirmed", "box_count": 5, "pickup_address": "Asakusa", "pickup_lat": 35.7148, "pickup_lng": 139.7967, "dropoff_address": "Ginza", "dropoff_lat": 35.6717, "dropoff_lng": 139.765, "deadline_at": "2026-12-14T05:00:00Z"},
+    {"id": "o7", "tracking_code": "TT-7", "status": "confirmed", "box_count": 5, "pickup_address": "Shinagawa", "pickup_lat": 35.6285, "pickup_lng": 139.7388, "dropoff_address": "Ueno", "dropoff_lat": 35.7141, "dropoff_lng": 139.7774, "deadline_at": "2026-12-14T06:00:00Z"},
+    {"id": "o8", "tracking_code": "TT-8", "status": "confirmed", "box_count": 3, "pickup_address": "Shinagawa", "pickup_lat": 35.6285, "pickup_lng": 139.7388, "dropoff_address": "Ebisu", "dropoff_lat": 35.6467, "dropoff_lng": 139.7101, "deadline_at": "2026-12-14T06:00:00Z"},
+    {"id": "o9", "tracking_code": "TT-9", "status": "confirmed", "box_count": 10, "pickup_address": "Roppongi", "pickup_lat": 35.6628, "pickup_lng": 139.7314, "dropoff_address": "Ebisu", "dropoff_lat": 35.6467, "dropoff_lng": 139.7101, "deadline_at": "2026-12-14T07:00:00Z"},
+    {"id": "o10", "tracking_code": "TT-10", "status": "confirmed", "box_count": 4, "pickup_address": "Ueno", "pickup_lat": 35.7141, "pickup_lng": 139.7774, "dropoff_address": "Shinjuku", "dropoff_lat": 35.6896, "dropoff_lng": 139.7006, "deadline_at": "2026-12-14T07:00:00Z"},
+    {"id": "o11", "tracking_code": "TT-11", "status": "confirmed", "box_count": 2, "pickup_address": "Shinagawa", "pickup_lat": 35.6285, "pickup_lng": 139.7388, "dropoff_address": "Nakano", "dropoff_lat": 35.7056, "dropoff_lng": 139.6657, "deadline_at": "2026-12-14T07:00:00Z"},
+    {"id": "o12", "tracking_code": "TT-12", "status": "confirmed", "box_count": 2, "pickup_address": "Nakano", "pickup_lat": 35.7056, "pickup_lng": 139.6657, "dropoff_address": "Shinjuku", "dropoff_lat": 35.6896, "dropoff_lng": 139.7006, "deadline_at": "2026-12-14T06:00:00Z"},
+    {"id": "o13", "tracking_code": "TT-13", "status": "confirmed", "box_count": 7, "pickup_address": "Asakusa", "pickup_lat": 35.7148, "pickup_lng": 139.7967, "dropoff_address": "Shibuya", "dropoff_lat": 35.658, "dropoff_lng": 139.7016, "deadline_at": "2026-12-14T08:00:00Z"},
+    {"id": "o14", "tracking_code": "TT-14", "status": "confirmed", "box_count": 5, "pickup_address": "Asakusa", "pickup_lat": 35.7148, "pickup_lng": 139.7967, "dropoff_address": "Roppongi", "dropoff_lat": 35.6628, "dropoff_lng": 139.7314, "deadline_at": "2026-12-14T04:00:00Z"},
+    {"id": "o15", "tracking_code": "TT-15", "status": "confirmed", "box_count": 5, "pickup_address": "Shinagawa", "pickup_lat": 35.6285, "pickup_lng": 139.7388, "dropoff_address": "Ikebukuro", "dropoff_lat": 35.7295, "dropoff_lng": 139.7109, "deadline_at": "2026-12-14T08:00:00Z"},
+    {"id": "o16", "tracking_code": "TT-16", "status": "confirmed", "box_count": 6, "pickup_address": "Nakano", "pickup_lat": 35.7056, "pickup_lng": 139.6657, "dropoff_address": "Asakusa", "dropoff_lat": 35.7148, "dropoff_lng": 139.7967, "deadline_at": "2026-12-14T04:00:00Z"},
+    {"id": "o17", "tracking_code": "TT-17", "status": "confirmed", "box_count": 10, "pickup_address": "Meguro", "pickup_lat": 35.6339, "pickup_lng": 139.7157, "dropoff_address": "Ikebukuro", "dropoff_lat": 35.7295, "dropoff_lng": 139.7109, "deadline_at": "2026-12-14T08:00:00Z"},
+    {"id": "o18", "tracking_code": "TT-18", "status": "confirmed", "box_count": 6, "pickup_address": "Shinagawa", "pickup_lat": 35.6285, "pickup_lng": 139.7388, "dropoff_address": "Ginza", "dropoff_lat": 35.6717, "dropoff_lng": 139.765, "deadline_at": "2026-12-14T06:00:00Z"},
+    {"id": "o19", "tracking_code": "TT-19", "status": "confirmed", "box_count": 4, "pickup_address": "Nakano", "pickup_lat": 35.7056, "pickup_lng": 139.6657, "dropoff_address": "Ueno", "dropoff_lat": 35.7141, "dropoff_lng": 139.7774, "deadline_at": "2026-12-14T06:00:00Z"},
+    {"id": "o20", "tracking_code": "TT-20", "status": "confirmed", "box_count": 6, "pickup_address": "Ebisu", "pickup_lat": 35.6467, "pickup_lng": 139.7101, "dropoff_address": "Shinjuku", "dropoff_lat": 35.6896, "dropoff_lng": 139.7006, "deadline_at": "2026-12-14T06:00:00Z"},
+    {"id": "o21", "tracking_code": "TT-21", "status": "confirmed", "box_count": 7, "pickup_address": "Asakusa", "pickup_lat": 35.7148, "pickup_lng": 139.7967, "dropoff_address": "Ueno", "dropoff_lat": 35.7141, "dropoff_lng": 139.7774, "deadline_at": "2026-12-14T04:00:00Z"},
+    {"id": "o22", "tracking_code": "TT-22", "status": "confirmed", "box_count": 9, "pickup_address": "Shibuya", "pickup_lat": 35.658, "pickup_lng": 139.7016, "dropoff_address": "Meguro", "dropoff_lat": 35.6339, "dropoff_lng": 139.7157, "deadline_at": "2026-12-14T04:00:00Z"},
+    {"id": "o23", "tracking_code": "TT-23", "status": "confirmed", "box_count": 6, "pickup_address": "Ikebukuro", "pickup_lat": 35.7295, "pickup_lng": 139.7109, "dropoff_address": "Meguro", "dropoff_lat": 35.6339, "dropoff_lng": 139.7157, "deadline_at": "2026-12-14T04:00:00Z"},
+    {"id": "o24", "tracking_code": "TT-24", "status": "confirmed", "box_count": 10, "pickup_address": "Shibuya", "pickup_lat": 35.658, "pickup_lng": 139.7016, "dropoff_address": "Asakusa", "dropoff_lat": 35.7148, "dropoff_lng": 139.7967, "deadline_at": "2026-12-14T05:00:00Z"},
+    {"id": "o25", "tracking_code": "TT-25", "status": "confirmed", "box_count": 8, "pickup_address": "Roppongi", "pickup_lat": 35.6628, "pickup_lng": 139.7314, "dropoff_address": "Shibuya", "dropoff_lat": 35.658, "dropoff_lng": 139.7016, "deadline_at": "2026-12-14T05:00:00Z"},
+    {"id": "o26", "tracking_code": "TT-26", "status": "confirmed", "box_count": 4, "pickup_address": "Ikebukuro", "pickup_lat": 35.7295, "pickup_lng": 139.7109, "dropoff_address": "Meguro", "dropoff_lat": 35.6339, "dropoff_lng": 139.7157, "deadline_at": "2026-12-14T04:00:00Z"},
+    {"id": "o27", "tracking_code": "TT-27", "status": "confirmed", "box_count": 10, "pickup_address": "Ikebukuro", "pickup_lat": 35.7295, "pickup_lng": 139.7109, "dropoff_address": "Asakusa", "dropoff_lat": 35.7148, "dropoff_lng": 139.7967, "deadline_at": "2026-12-14T06:00:00Z"},
+    {"id": "o28", "tracking_code": "TT-28", "status": "confirmed", "box_count": 2, "pickup_address": "Nakano", "pickup_lat": 35.7056, "pickup_lng": 139.6657, "dropoff_address": "Ueno", "dropoff_lat": 35.7141, "dropoff_lng": 139.7774, "deadline_at": "2026-12-14T05:00:00Z"},
+    {"id": "o29", "tracking_code": "TT-29", "status": "confirmed", "box_count": 6, "pickup_address": "Roppongi", "pickup_lat": 35.6628, "pickup_lng": 139.7314, "dropoff_address": "Ebisu", "dropoff_lat": 35.6467, "dropoff_lng": 139.7101, "deadline_at": "2026-12-14T06:00:00Z"},
+    {"id": "o30", "tracking_code": "TT-30", "status": "confirmed", "box_count": 9, "pickup_address": "Ueno", "pickup_lat": 35.7141, "pickup_lng": 139.7774, "dropoff_address": "Roppongi", "dropoff_lat": 35.6628, "dropoff_lng": 139.7314, "deadline_at": "2026-12-14T04:00:00Z"},
+    {"id": "o31", "tracking_code": "TT-31", "status": "confirmed", "box_count": 10, "pickup_address": "Shinagawa", "pickup_lat": 35.6285, "pickup_lng": 139.7388, "dropoff_address": "Ebisu", "dropoff_lat": 35.6467, "dropoff_lng": 139.7101, "deadline_at": "2026-12-14T05:00:00Z"},
+    {"id": "o32", "tracking_code": "TT-32", "status": "confirmed", "box_count": 6, "pickup_address": "Ikebukuro", "pickup_lat": 35.7295, "pickup_lng": 139.7109, "dropoff_address": "Shinagawa", "dropoff_lat": 35.6285, "dropoff_lng": 139.7388, "deadline_at": "2026-12-14T08:00:00Z"},
+    {"id": "o33", "tracking_code": "TT-33", "status": "confirmed", "box_count": 2, "pickup_address": "Ginza", "pickup_lat": 35.6717, "pickup_lng": 139.765, "dropoff_address": "Meguro", "dropoff_lat": 35.6339, "dropoff_lng": 139.7157, "deadline_at": "2026-12-14T07:00:00Z"},
+    {"id": "o34", "tracking_code": "TT-34", "status": "confirmed", "box_count": 9, "pickup_address": "Shinjuku", "pickup_lat": 35.6896, "pickup_lng": 139.7006, "dropoff_address": "Roppongi", "dropoff_lat": 35.6628, "dropoff_lng": 139.7314, "deadline_at": "2026-12-14T05:00:00Z"},
+    {"id": "o35", "tracking_code": "TT-35", "status": "confirmed", "box_count": 10, "pickup_address": "Shinagawa", "pickup_lat": 35.6285, "pickup_lng": 139.7388, "dropoff_address": "Roppongi", "dropoff_lat": 35.6628, "dropoff_lng": 139.7314, "deadline_at": "2026-12-14T07:00:00Z"},
+    {"id": "o36", "tracking_code": "TT-36", "status": "confirmed", "box_count": 5, "pickup_address": "Ebisu", "pickup_lat": 35.6467, "pickup_lng": 139.7101, "dropoff_address": "Shibuya", "dropoff_lat": 35.658, "dropoff_lng": 139.7016, "deadline_at": "2026-12-14T05:00:00Z"}
   ]
 }

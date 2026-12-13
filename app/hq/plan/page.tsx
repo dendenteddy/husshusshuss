@@ -1,8 +1,12 @@
-import { readFile } from 'fs/promises';
+import { execFile } from 'child_process';
+import { readFile, stat } from 'fs/promises';
 import path from 'path';
+import { promisify } from 'util';
 import Link from 'next/link';
+import { AutoRefresh } from './AutoRefresh';
 
-// Shows the optimizer's latest result. Run `python main.py` and refresh this page.
+// Save data/my_input.json and this page re-runs the model and updates itself.
+// Local development only: it needs the .venv folder on this computer.
 export const dynamic = 'force-dynamic';
 
 type Route = {
@@ -25,6 +29,27 @@ type Plan = {
 const time = (iso: string) =>
   new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Tokyo' });
 
+const INPUT = path.join('data', 'my_input.json');
+const run = promisify(execFile);
+let lastRun = 0; // save time of the input we last ran
+let running: Promise<void> | null = null;
+let error = '';
+
+/** Runs the model if the input file was saved after the current plan was made. */
+async function replanIfChanged() {
+  if (process.env.NODE_ENV === 'production') return;
+  const saved = async (file: string) => (await stat(file).catch(() => null))?.mtimeMs ?? 0;
+  const input = await saved(INPUT);
+  if (!running && input > lastRun && input > (await saved(path.join('output', 'plan.json')))) {
+    lastRun = input;
+    running = run(path.join('.venv', 'bin', 'python'), ['main.py', INPUT], { timeout: 60_000 })
+      .then(() => { error = ''; })
+      .catch((e) => { error = String(e.stderr || e.message).trim().split('\n').pop() ?? 'unknown error'; })
+      .finally(() => { running = null; });
+  }
+  await running;
+}
+
 async function loadPlan(): Promise<Plan | null> {
   try {
     return JSON.parse(await readFile(path.join(process.cwd(), 'output', 'plan.json'), 'utf8'));
@@ -34,11 +59,14 @@ async function loadPlan(): Promise<Plan | null> {
 }
 
 export default async function PlanPage() {
+  await replanIfChanged();
   const plan = await loadPlan();
   return (
     <main className="mx-auto max-w-5xl p-6">
       <Link href="/hq" className="text-label text-brand">← Dashboard</Link>
       <h1 className="mt-3 font-display text-title">Truck plan</h1>
+      <AutoRefresh />
+      {error && <p className="mt-3 rounded-md bg-danger-bg p-3 text-danger-fg">Could not read {INPUT}: {error}</p>}
       {!plan ? (
         <p className="mt-4 text-muted">No plan yet. Run <code className="font-mono">python main.py</code>, then refresh.</p>
       ) : (
