@@ -2,7 +2,8 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { DEPOT, placeFor, seedState } from './data';
-import type { Driver, Order, Party, Size, Slot, State, Channel } from './types';
+import type { Driver, Order, Party, Size, Slot, State, Channel, Message } from './types';
+import { supabase, isSupabase } from './supabase';
 
 /**
  * Demo data layer. State lives in the browser (localStorage) and syncs between tabs,
