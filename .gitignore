@@ -1,4 +1,11 @@
+# Local environment files
+.env
+.env.*
+.env.local
+.env*.local
+
 node_modules/
+.DS_Store
 .next/
 .venv/
 venv/
