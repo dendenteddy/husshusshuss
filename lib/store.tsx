@@ -25,6 +25,8 @@ export type NewOrder = {
   pickupSlot: Slot;
   deliverDate: string;
   deliverSlot: Slot;
+  /** Reference of an order placed through the real LINE chatbot (see app/api/line). */
+  lineRef?: string;
 };
 
 type Actions = {
@@ -45,8 +47,8 @@ type Actions = {
   clockIn: (driverId: string) => void;
   clockOut: (driverId: string) => void;
   startRoute: (driverId: string) => void;
-  markDelivered: (orderId: string) => void;
-  markFailed: (orderId: string, reason: string) => void;
+  markDelivered: (orderId: string, proofPhoto?: string) => void;
+  markFailed: (orderId: string, reason: string, proofPhoto?: string) => void;
   reset: () => void;
 };
 
@@ -63,6 +65,28 @@ export function deadlineOf(o: Order) {
 
 function log(o: Order, text: string): Order {
   return { ...o, history: [...o.history, { at: nowIso(), text }] };
+}
+
+const RECEIVED_FROM: Record<Channel, string> = {
+  photo: 'via LINE',
+  type: 'via LINE',
+  call: 'via LINE',
+  form: 'via LINE',
+  manual: 'added by HQ',
+  line: 'via the LINE chatbot',
+};
+
+/**
+ * Sends a real LINE message for orders that came through the LINE chatbot.
+ * Orders from the demo chat have no LINE account behind them, so nothing is sent.
+ */
+function sendLine(o: Order | undefined, message: string) {
+  if (!o?.lineRef) return;
+  fetch('/api/line/notify', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ref: o.lineRef, message }),
+  }).catch(() => {});
 }
 
 export function StoreProvider({ children }: { children: React.ReactNode }) {
@@ -121,7 +145,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           createdAt: nowIso(),
           status: 'received',
           driverId: null,
-          history: [{ at: nowIso(), text: `Order received (${n.channel === 'manual' ? 'added by HQ' : 'via LINE'})` }],
+          history: [{ at: nowIso(), text: `Order received (${RECEIVED_FROM[n.channel]}${n.lineRef ? `, ref ${n.lineRef}` : ''})` }],
           ...placeFor(n.recipient.address),
         };
         set((s) => ({ ...s, seq: Number(id.slice(3)) + 1, orders: [...s.orders, created] }));
@@ -194,13 +218,15 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           ...patchDriver(s, driverId, (d) => ({ ...d, routeSentAt: nowIso() })),
           messages: [...s.messages, { id: uid(), orderId: '', channel: 'Driver', to: driverId, text: 'Your route was updated by HQ.', at: nowIso() }],
         })),
-      notify: (orderId, channel, text) =>
+      notify: (orderId, channel, text) => {
+        if (channel === 'LINE') sendLine(stateRef.current.orders.find((x) => x.id === orderId), text);
         set((s) => {
           const o = s.orders.find((x) => x.id === orderId);
           if (!o) return s;
           const next = patchOrder(s, orderId, (x) => log(x, `${channel} sent to customer: "${text}"`));
           return { ...next, messages: [...s.messages, { id: uid(), orderId, channel, to: o.sender.name, text, at: nowIso() }] };
-        }),
+        });
+      },
       messageDriver: (driverId, text) =>
         set((s) => ({ ...s, messages: [...s.messages, { id: uid(), orderId: '', channel: 'Driver', to: driverId, text, at: nowIso() }] })),
       setDelay: (driverId, min) => set((s) => patchDriver(s, driverId, (d) => ({ ...d, delayMin: min }))),
@@ -229,22 +255,28 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           }
           return next;
         }),
-      markDelivered: (orderId) =>
+      markDelivered: (orderId, proofPhoto) => {
+        const text = `Your parcel ${orderId} was delivered.`;
+        sendLine(stateRef.current.orders.find((x) => x.id === orderId), text);
         set((s) => {
           const o = s.orders.find((x) => x.id === orderId);
-          const next = patchOrder(s, orderId, (x) => log({ ...x, status: 'delivered', deliveredAt: nowIso(), failReason: undefined }, 'Delivered (scanned by driver)'));
-          return o
-            ? { ...next, messages: [...next.messages, { id: uid(), orderId, channel: 'LINE', to: o.sender.name, text: `Your parcel ${orderId} was delivered.`, at: nowIso() }] }
-            : next;
-        }),
-      markFailed: (orderId, reason) =>
+          const next = patchOrder(s, orderId, (x) =>
+            log({ ...x, status: 'delivered', deliveredAt: nowIso(), failReason: undefined, proofPhoto: proofPhoto ?? x.proofPhoto }, `Delivered (${proofPhoto ? 'photo taken' : 'scanned'} by driver)`),
+          );
+          return o ? { ...next, messages: [...next.messages, { id: uid(), orderId, channel: 'LINE', to: o.sender.name, text, at: nowIso() }] } : next;
+        });
+      },
+      markFailed: (orderId, reason, proofPhoto) => {
+        const text = `We couldn't deliver ${orderId} (${reason}). We'll contact you to rebook.`;
+        sendLine(stateRef.current.orders.find((x) => x.id === orderId), text);
         set((s) => {
           const o = s.orders.find((x) => x.id === orderId);
-          const next = patchOrder(s, orderId, (x) => log({ ...x, status: 'failed', failReason: reason }, `Couldn't deliver: ${reason}. Returning to warehouse.`));
-          return o
-            ? { ...next, messages: [...next.messages, { id: uid(), orderId, channel: 'LINE', to: o.sender.name, text: `We couldn't deliver ${orderId} (${reason}). We'll contact you to rebook.`, at: nowIso() }] }
-            : next;
-        }),
+          const next = patchOrder(s, orderId, (x) =>
+            log({ ...x, status: 'failed', failReason: reason, proofPhoto: proofPhoto ?? x.proofPhoto }, `Couldn't deliver: ${reason}. Returning to warehouse.`),
+          );
+          return o ? { ...next, messages: [...next.messages, { id: uid(), orderId, channel: 'LINE', to: o.sender.name, text, at: nowIso() }] } : next;
+        });
+      },
       reset: () => {
         const fresh = seedState();
         setState(fresh);
@@ -252,6 +284,40 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     };
     return a;
   }, [set]);
+
+  // While HQ is signed in, pick up orders placed through the real LINE chatbot (app/api/line).
+  // Each order is claimed once on the server, so two HQ tabs never add it twice.
+  const hqSignedIn = ready && !!state.session.hq;
+  useEffect(() => {
+    if (!hqSignedIn) return;
+    let stopped = false;
+    const pull = async () => {
+      try {
+        const res = await fetch('/api/line/orders', { cache: 'no-store' });
+        if (!res.ok) return;
+        const { orders } = (await res.json()) as { orders: { ref: string; order: NewOrder }[] };
+        for (const p of orders) {
+          if (stopped || stateRef.current.orders.some((o) => o.lineRef === p.ref)) continue;
+          const claim = await fetch('/api/line/orders', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ref: p.ref }),
+          }).then((r) => r.json()).catch(() => ({ ok: false }));
+          if (!claim.ok) continue;
+          const created = actions.createOrder({ ...p.order, channel: 'line', lineRef: p.ref });
+          sendLine(created, `Your order number is ${created.id}. We'll message you here when a driver is on the way.`);
+        }
+      } catch {
+        // offline or Redis not set up: try again on the next round
+      }
+    };
+    pull();
+    const id = setInterval(pull, 10000);
+    return () => {
+      stopped = true;
+      clearInterval(id);
+    };
+  }, [hqSignedIn, actions]);
 
   return <StoreContext.Provider value={{ state, ready, ...actions }}>{children}</StoreContext.Provider>;
 }

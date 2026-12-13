@@ -9,6 +9,7 @@ import { Icon, type IconName } from '@/components/Icon';
 import { Mark } from '@/components/Logo';
 import { Modal } from '@/components/Modal';
 import { RouteMap } from '@/components/RouteMap';
+import { DEPOT } from '@/lib/data';
 import { StatusChip } from '@/components/StatusChip';
 import { useToast } from '@/components/Toast';
 import { useRoute, useStore } from '@/lib/store';
@@ -25,6 +26,7 @@ export default function DriverHome() {
   const stops = useRoute(me?.id);
   const [issueOpen, setIssueOpen] = useState(false);
   const [clockOutOpen, setClockOutOpen] = useState(false);
+  const [navId, setNavId] = useState<string | null>(null);
 
   useEffect(() => {
     if (ready && !state.session.driver) router.replace('/driver/login');
@@ -38,6 +40,15 @@ export default function DriverHome() {
   const notStarted = open.some((o) => o.status === 'scheduled');
   const hqMsgs = state.messages.filter((m) => m.channel === 'Driver' && m.to === me.id).slice(-2).reverse();
   const hours = me.clockedInAt ? (Date.now() - new Date(me.clockedInAt).getTime()) / 3600e3 : 0;
+  // Which stop the map shows the way to: the one the driver tapped, else the next stop.
+  const navStop = open.find((o) => o.id === navId) ?? next;
+  // Driver's position on the demo map: the last finished stop, or the depot. Swap for GPS.
+  const lastDone = [...stops].reverse().find((o) => o.status === 'delivered' || o.status === 'failed');
+  const here = lastDone ? { x: lastDone.x, y: lastDone.y } : { x: DEPOT.x, y: DEPOT.y };
+  const navigate = (id: string) => {
+    setNavId(id);
+    document.getElementById('route-map')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
 
   return (
     <div className="mx-auto min-h-[100dvh] max-w-md bg-paper pb-24">
@@ -101,12 +112,18 @@ export default function DriverHome() {
           <Weather />
         </section>
 
-        <section className="overflow-hidden rounded-md border border-line">
+        <section id="route-map" className="relative overflow-hidden rounded-md border border-line">
           <RouteMap
             className="aspect-[4/3] w-full"
-            title="Your route"
+            title={navStop ? `Your route, showing the way to stop ${stops.indexOf(navStop) + 1}` : 'Your route'}
             routes={[{ color: me.route, label: me.id, stops: stops.map((o) => ({ id: o.id, x: o.x, y: o.y, done: o.status === 'delivered' || o.status === 'failed', failed: o.status === 'failed', current: o.id === next?.id })) }]}
+            nav={navStop ? { from: here, toId: navStop.id } : undefined}
           />
+          {navStop && (
+            <p className="absolute bottom-2 left-2 max-w-[80%] truncate rounded-full bg-brand px-3 py-1 text-label text-on-brand">
+              To {stops.indexOf(navStop) + 1} · {navStop.recipient.name}
+            </p>
+          )}
         </section>
 
         {me.clockedInAt && notStarted && (
@@ -127,13 +144,14 @@ export default function DriverHome() {
               <span className="font-mono">{next.id}</span> · {next.pieces} × {next.size} size · {next.contents}
             </p>
             <div className="grid grid-cols-2 gap-2">
-              <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(next.recipient.address)}`} target="_blank" rel="noreferrer" className="flex min-h-touch-driver items-center justify-center gap-2 rounded-md border border-line-strong text-body-lg font-semibold">
-                <Icon name="nav" /> Navigate
-              </a>
+              <NavButton active={navStop?.id === next.id} onClick={() => navigate(next.id)} large />
               <a href={`tel:${next.recipient.phone}`} className="flex min-h-touch-driver items-center justify-center gap-2 rounded-md border border-line-strong text-body-lg font-semibold">
                 <Icon name="phone" /> Call
               </a>
             </div>
+            <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(next.recipient.address)}`} target="_blank" rel="noreferrer" className="mt-2 flex min-h-touch items-center justify-center gap-1 text-label text-brand underline">
+              Open in Google Maps
+            </a>
           </section>
         ) : (
           stops.length > 0 && (
@@ -150,8 +168,8 @@ export default function DriverHome() {
             {stops.map((o, i) => {
               const isDone = o.status === 'delivered' || o.status === 'failed';
               return (
-                <li key={o.id}>
-                  <Link href={`/driver/scan?id=${o.id}`} className={`flex min-h-touch-driver items-center gap-3 rounded-md border px-3 py-2 ${o.id === next?.id ? 'border-ink bg-surface' : 'border-line bg-surface'} ${isDone ? 'opacity-70' : ''}`}>
+                <li key={o.id} className={`flex items-center gap-2 rounded-md border bg-surface pr-2 ${o.id === next?.id ? 'border-ink' : 'border-line'} ${isDone ? 'opacity-70' : ''}`}>
+                  <Link href={`/driver/scan?id=${o.id}`} className="flex min-h-touch-driver min-w-0 flex-1 items-center gap-3 px-3 py-2">
                     <span className="w-6 text-center font-mono text-data">{i + 1}</span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-body font-semibold">{o.recipient.name}</span>
@@ -161,6 +179,7 @@ export default function DriverHome() {
                     </span>
                     <StatusChip status={o.status} />
                   </Link>
+                  {!isDone && <NavButton active={navStop?.id === o.id} onClick={() => navigate(o.id)} />}
                 </li>
               );
             })}
@@ -175,12 +194,12 @@ export default function DriverHome() {
             Issue
           </Button>
           {me.clockedInAt ? (
-            <ButtonLink href={next ? `/driver/scan?id=${next.id}` : '/driver/scan'} size="lg" icon="qr">
-              Scan parcel
+            <ButtonLink href={next ? `/driver/scan?id=${next.id}&camera=1` : '/driver/scan?camera=1'} size="lg" icon="camera">
+              Update status
             </ButtonLink>
           ) : (
-            <Button size="lg" icon="qr" disabled title="Clock in first">
-              Scan parcel
+            <Button size="lg" icon="camera" disabled title="Clock in first">
+              Update status
             </Button>
           )}
         </div>
@@ -205,6 +224,22 @@ export default function DriverHome() {
         </p>
       </Modal>
     </div>
+  );
+}
+
+/** Shows the way to this stop on the map above. */
+function NavButton({ active, onClick, large }: { active: boolean; onClick: () => void; large?: boolean }) {
+  return (
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={onClick}
+      className={`flex min-h-touch-driver flex-none items-center justify-center gap-2 rounded-md border font-semibold ${large ? 'text-body-lg' : 'px-3 text-body'} ${
+        active ? 'border-brand bg-brand text-on-brand' : 'border-line-strong bg-surface text-ink'
+      }`}
+    >
+      <Icon name="nav" /> {active ? (large ? 'Navigating' : 'Going') : 'Navigate'}
+    </button>
   );
 }
 
