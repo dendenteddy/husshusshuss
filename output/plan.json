@@ -1,0 +1,604 @@
+{
+  "routes": [
+    {
+      "id": "db172bdc-60d7-456d-9377-2e6e9500b27c",
+      "route_date": "2026-12-14",
+      "driver_id": "6b0d549b-6f03-675a-1600-a35a099950d8",
+      "vehicle_id": "6513270e-269e-0d37-f2a7-4de452e6b438",
+      "shift_id": "0fd630f1-f29d-0da9-953f-48f1a09f76b5",
+      "weather_snapshot": null,
+      "estimated_duration_min": 317,
+      "status": "draft",
+      "_plate_number": "品川 100 あ 12-34",
+      "_peak_boxes": 34,
+      "_max_box_capacity": 50,
+      "_load_pct": 68.0,
+      "_km": 85.5,
+      "_revenue_yen": 28418
+    },
+    {
+      "id": "819c7770-ad9b-4a3c-b4c9-976e6ce97c2f",
+      "route_date": "2026-12-14",
+      "driver_id": "8d116ece-1738-f7d9-3d9c-172411e20b8f",
+      "vehicle_id": "d23f0824-128b-2f33-0c5c-7fd0a6a3a450",
+      "shift_id": "8e81973e-0bec-d7b0-3898-d190f9ebdacc",
+      "weather_snapshot": null,
+      "estimated_duration_min": 351,
+      "status": "draft",
+      "_plate_number": "品川 100 い 56-78",
+      "_peak_boxes": 26,
+      "_max_box_capacity": 40,
+      "_load_pct": 65.0,
+      "_km": 79.4,
+      "_revenue_yen": 30482
+    },
+    {
+      "id": "e6bd4101-b44b-4faa-8d67-9288ac282a39",
+      "route_date": "2026-12-14",
+      "driver_id": "90c192cf-d3ac-94af-0f21-ddb66cad4a26",
+      "vehicle_id": "9531985d-5d9d-c9f8-1818-e811892f902b",
+      "shift_id": "92276658-1e27-a1c0-8a6a-63ec24ede6a4",
+      "weather_snapshot": null,
+      "estimated_duration_min": 376,
+      "status": "draft",
+      "_plate_number": "足立 400 う 90-12",
+      "_peak_boxes": 24,
+      "_max_box_capacity": 30,
+      "_load_pct": 80.0,
+      "_km": 110.0,
+      "_revenue_yen": 26850
+    }
+  ],
+  "route_stops": [
+    {
+      "id": "5d77b066-0000-4131-bc46-cdf98a5e5dd4",
+      "route_id": "db172bdc-60d7-456d-9377-2e6e9500b27c",
+      "order_id": "b98c67c2-15bd-448f-f261-49edbe4c5ce6",
+      "sequence_number": 1,
+      "stop_type": "pickup",
+      "planned_arrival_at": "2026-12-14T00:32:05Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "29cae9f8-441c-43ed-9e77-71873c48e50e",
+      "route_id": "db172bdc-60d7-456d-9377-2e6e9500b27c",
+      "order_id": "9b2bd6c0-816b-ee06-f92e-23399ccea098",
+      "sequence_number": 2,
+      "stop_type": "pickup",
+      "planned_arrival_at": "2026-12-14T01:09:18Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "684f6807-3936-42ec-b2b4-a3e1e7eabee5",
+      "route_id": "db172bdc-60d7-456d-9377-2e6e9500b27c",
+      "order_id": "5dbe3023-a906-922f-a4b9-a9c4b753a1ee",
+      "sequence_number": 3,
+      "stop_type": "pickup",
+      "planned_arrival_at": "2026-12-14T01:23:30Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "2259174d-d5f3-4892-8d22-cc45cedda1be",
+      "route_id": "db172bdc-60d7-456d-9377-2e6e9500b27c",
+      "order_id": "b98c67c2-15bd-448f-f261-49edbe4c5ce6",
+      "sequence_number": 4,
+      "stop_type": "dropoff",
+      "planned_arrival_at": "2026-12-14T01:53:23Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "3102862f-f273-4ba3-b7f6-b974998a93d7",
+      "route_id": "db172bdc-60d7-456d-9377-2e6e9500b27c",
+      "order_id": "9b2bd6c0-816b-ee06-f92e-23399ccea098",
+      "sequence_number": 5,
+      "stop_type": "dropoff",
+      "planned_arrival_at": "2026-12-14T02:12:03Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "0ca90445-27a0-4d8a-878a-8670180bb2c9",
+      "route_id": "db172bdc-60d7-456d-9377-2e6e9500b27c",
+      "order_id": "e01f5057-ca02-135e-92b1-d3f28ede0d7a",
+      "sequence_number": 6,
+      "stop_type": "pickup",
+      "planned_arrival_at": "2026-12-14T02:21:54Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "cc19603e-dc5a-4414-ab89-3961fbfdb32b",
+      "route_id": "db172bdc-60d7-456d-9377-2e6e9500b27c",
+      "order_id": "5dbe3023-a906-922f-a4b9-a9c4b753a1ee",
+      "sequence_number": 7,
+      "stop_type": "dropoff",
+      "planned_arrival_at": "2026-12-14T02:48:04Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "6e551b60-69a2-45be-aebc-ee28a3481c6e",
+      "route_id": "db172bdc-60d7-456d-9377-2e6e9500b27c",
+      "order_id": "e01f5057-ca02-135e-92b1-d3f28ede0d7a",
+      "sequence_number": 8,
+      "stop_type": "dropoff",
+      "planned_arrival_at": "2026-12-14T03:02:23Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "b09b1ca7-0d9c-42f5-b125-9865dd861c7e",
+      "route_id": "db172bdc-60d7-456d-9377-2e6e9500b27c",
+      "order_id": "d39630d6-9c90-11ef-256b-adf9a7e6529b",
+      "sequence_number": 9,
+      "stop_type": "pickup",
+      "planned_arrival_at": "2026-12-14T03:14:11Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "d83294df-b167-459a-abd0-96c2287860ba",
+      "route_id": "db172bdc-60d7-456d-9377-2e6e9500b27c",
+      "order_id": "1905d591-c5b2-e75a-0acd-8be146e40990",
+      "sequence_number": 10,
+      "stop_type": "pickup",
+      "planned_arrival_at": "2026-12-14T03:34:56Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "75cb236e-931d-4e75-a090-e97281b34e41",
+      "route_id": "db172bdc-60d7-456d-9377-2e6e9500b27c",
+      "order_id": "8aa4248c-8857-f9a4-3908-f227c59db916",
+      "sequence_number": 11,
+      "stop_type": "pickup",
+      "planned_arrival_at": "2026-12-14T03:54:30Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "43a88c40-187a-4e76-a696-88a4f9a838fc",
+      "route_id": "db172bdc-60d7-456d-9377-2e6e9500b27c",
+      "order_id": "d39630d6-9c90-11ef-256b-adf9a7e6529b",
+      "sequence_number": 12,
+      "stop_type": "dropoff",
+      "planned_arrival_at": "2026-12-14T04:17:30Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "f0dc23df-8127-4cd2-9b9b-216d144180fd",
+      "route_id": "db172bdc-60d7-456d-9377-2e6e9500b27c",
+      "order_id": "8aa4248c-8857-f9a4-3908-f227c59db916",
+      "sequence_number": 13,
+      "stop_type": "dropoff",
+      "planned_arrival_at": "2026-12-14T04:49:12Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "b0b040d0-6f8c-4bcc-8b28-41e1f19e3478",
+      "route_id": "db172bdc-60d7-456d-9377-2e6e9500b27c",
+      "order_id": "1905d591-c5b2-e75a-0acd-8be146e40990",
+      "sequence_number": 14,
+      "stop_type": "dropoff",
+      "planned_arrival_at": "2026-12-14T05:09:17Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "d1161d41-0eda-468b-90a5-c15053263085",
+      "route_id": "819c7770-ad9b-4a3c-b4c9-976e6ce97c2f",
+      "order_id": "d17e4497-3d48-82a5-ce5b-2a9231f51707",
+      "sequence_number": 1,
+      "stop_type": "pickup",
+      "planned_arrival_at": "2026-12-14T00:00:08Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "ed8d7131-9bba-4ca3-9c3e-d388b288f31c",
+      "route_id": "819c7770-ad9b-4a3c-b4c9-976e6ce97c2f",
+      "order_id": "d17e4497-3d48-82a5-ce5b-2a9231f51707",
+      "sequence_number": 2,
+      "stop_type": "dropoff",
+      "planned_arrival_at": "2026-12-14T00:21:04Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "a3303235-6f2e-454e-82b8-34d82ebf1cbf",
+      "route_id": "819c7770-ad9b-4a3c-b4c9-976e6ce97c2f",
+      "order_id": "451abd81-f1d6-9ed6-17f5-e837d70820fe",
+      "sequence_number": 3,
+      "stop_type": "pickup",
+      "planned_arrival_at": "2026-12-14T00:41:18Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "f842c7dd-97b2-425f-afd9-00b19cc0486d",
+      "route_id": "819c7770-ad9b-4a3c-b4c9-976e6ce97c2f",
+      "order_id": "85f1115b-b2ff-f17b-3f66-5edef10637ce",
+      "sequence_number": 4,
+      "stop_type": "pickup",
+      "planned_arrival_at": "2026-12-14T00:58:54Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "c2750adb-64ad-4452-ba84-2d1886410a99",
+      "route_id": "819c7770-ad9b-4a3c-b4c9-976e6ce97c2f",
+      "order_id": "451abd81-f1d6-9ed6-17f5-e837d70820fe",
+      "sequence_number": 5,
+      "stop_type": "dropoff",
+      "planned_arrival_at": "2026-12-14T01:13:10Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "1b9a6101-1e09-49ba-9f97-99f4ca7a59c0",
+      "route_id": "819c7770-ad9b-4a3c-b4c9-976e6ce97c2f",
+      "order_id": "85f1115b-b2ff-f17b-3f66-5edef10637ce",
+      "sequence_number": 6,
+      "stop_type": "dropoff",
+      "planned_arrival_at": "2026-12-14T01:24:09Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "a43ffb86-e15c-4e2d-9f85-5d8069dfad94",
+      "route_id": "819c7770-ad9b-4a3c-b4c9-976e6ce97c2f",
+      "order_id": "f341e07a-83f7-3f16-dbf4-a8b2b0c4312d",
+      "sequence_number": 7,
+      "stop_type": "pickup",
+      "planned_arrival_at": "2026-12-14T01:41:52Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "8ab76d68-540d-4087-b099-5da9fbd318f9",
+      "route_id": "819c7770-ad9b-4a3c-b4c9-976e6ce97c2f",
+      "order_id": "42594052-78e4-b98d-4787-f93bca44eb86",
+      "sequence_number": 8,
+      "stop_type": "pickup",
+      "planned_arrival_at": "2026-12-14T02:04:37Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "623726f6-0857-4672-ae69-bfa1a60eee31",
+      "route_id": "819c7770-ad9b-4a3c-b4c9-976e6ce97c2f",
+      "order_id": "86ce03f9-1a4f-44f9-a651-1445b9f3635c",
+      "sequence_number": 9,
+      "stop_type": "pickup",
+      "planned_arrival_at": "2026-12-14T02:17:06Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "4609f7ef-1147-4f95-acf6-9f2e7524d7e2",
+      "route_id": "819c7770-ad9b-4a3c-b4c9-976e6ce97c2f",
+      "order_id": "b774eb52-48db-40af-7215-8370d269a9a5",
+      "sequence_number": 10,
+      "stop_type": "pickup",
+      "planned_arrival_at": "2026-12-14T02:36:44Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "3c69c75e-bee9-4e8d-a4b6-49cea4e8f01c",
+      "route_id": "819c7770-ad9b-4a3c-b4c9-976e6ce97c2f",
+      "order_id": "86ce03f9-1a4f-44f9-a651-1445b9f3635c",
+      "sequence_number": 11,
+      "stop_type": "dropoff",
+      "planned_arrival_at": "2026-12-14T02:51:43Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "606e7e2d-7e05-43a0-bcc5-f5419cce5d0b",
+      "route_id": "819c7770-ad9b-4a3c-b4c9-976e6ce97c2f",
+      "order_id": "1a26f889-3870-3800-149e-259b5d58c705",
+      "sequence_number": 12,
+      "stop_type": "pickup",
+      "planned_arrival_at": "2026-12-14T03:25:08Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "6685830e-8bd5-463d-be65-8648e15543bb",
+      "route_id": "819c7770-ad9b-4a3c-b4c9-976e6ce97c2f",
+      "order_id": "f341e07a-83f7-3f16-dbf4-a8b2b0c4312d",
+      "sequence_number": 13,
+      "stop_type": "dropoff",
+      "planned_arrival_at": "2026-12-14T03:39:50Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "a7457379-727d-4fb0-866e-3d3bbc2222b6",
+      "route_id": "819c7770-ad9b-4a3c-b4c9-976e6ce97c2f",
+      "order_id": "fe3bfada-7cf2-0724-d953-ee261d87cec3",
+      "sequence_number": 14,
+      "stop_type": "pickup",
+      "planned_arrival_at": "2026-12-14T03:51:37Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "369195a9-5573-43ab-a28b-346a9f3f48e5",
+      "route_id": "819c7770-ad9b-4a3c-b4c9-976e6ce97c2f",
+      "order_id": "b774eb52-48db-40af-7215-8370d269a9a5",
+      "sequence_number": 15,
+      "stop_type": "dropoff",
+      "planned_arrival_at": "2026-12-14T04:02:15Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "4649f965-2b40-40b0-bdac-af02a0e96bbf",
+      "route_id": "819c7770-ad9b-4a3c-b4c9-976e6ce97c2f",
+      "order_id": "42594052-78e4-b98d-4787-f93bca44eb86",
+      "sequence_number": 16,
+      "stop_type": "dropoff",
+      "planned_arrival_at": "2026-12-14T04:14:55Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "a3132836-a6ab-43ca-969e-a7c29bb25903",
+      "route_id": "819c7770-ad9b-4a3c-b4c9-976e6ce97c2f",
+      "order_id": "1a26f889-3870-3800-149e-259b5d58c705",
+      "sequence_number": 17,
+      "stop_type": "dropoff",
+      "planned_arrival_at": "2026-12-14T04:37:23Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "8a8931c4-dbcb-4a84-b456-a1fa7df7bf62",
+      "route_id": "819c7770-ad9b-4a3c-b4c9-976e6ce97c2f",
+      "order_id": "64e50cad-6623-7a04-65e7-e4236472f1a3",
+      "sequence_number": 18,
+      "stop_type": "pickup",
+      "planned_arrival_at": "2026-12-14T04:58:11Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "03f60756-d9c9-4ec5-9991-dcbe57d6c0c5",
+      "route_id": "819c7770-ad9b-4a3c-b4c9-976e6ce97c2f",
+      "order_id": "64e50cad-6623-7a04-65e7-e4236472f1a3",
+      "sequence_number": 19,
+      "stop_type": "dropoff",
+      "planned_arrival_at": "2026-12-14T05:08:02Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "0b61458a-9dc6-4bf5-ac72-b29369c7e7e7",
+      "route_id": "819c7770-ad9b-4a3c-b4c9-976e6ce97c2f",
+      "order_id": "fe3bfada-7cf2-0724-d953-ee261d87cec3",
+      "sequence_number": 20,
+      "stop_type": "dropoff",
+      "planned_arrival_at": "2026-12-14T05:42:38Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "c3d55e98-8cac-47a4-9de1-aae4f45b0cac",
+      "route_id": "e6bd4101-b44b-4faa-8d67-9288ac282a39",
+      "order_id": "e2257159-4720-771f-8ca8-181166d22876",
+      "sequence_number": 1,
+      "stop_type": "pickup",
+      "planned_arrival_at": "2026-12-14T00:11:42Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "00f968e8-48aa-4de0-9458-8e84b1fef94d",
+      "route_id": "e6bd4101-b44b-4faa-8d67-9288ac282a39",
+      "order_id": "49952399-c4aa-eac1-37dc-76fb0f17a300",
+      "sequence_number": 2,
+      "stop_type": "pickup",
+      "planned_arrival_at": "2026-12-14T00:56:53Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "47a5a1cb-b77f-4fad-a813-13b4ffef3a36",
+      "route_id": "e6bd4101-b44b-4faa-8d67-9288ac282a39",
+      "order_id": "353c631c-dfd4-3f37-1200-339d068739fa",
+      "sequence_number": 3,
+      "stop_type": "pickup",
+      "planned_arrival_at": "2026-12-14T01:25:56Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "4c43f155-9205-43dd-94b9-3fb6700cd181",
+      "route_id": "e6bd4101-b44b-4faa-8d67-9288ac282a39",
+      "order_id": "353c631c-dfd4-3f37-1200-339d068739fa",
+      "sequence_number": 4,
+      "stop_type": "dropoff",
+      "planned_arrival_at": "2026-12-14T01:49:22Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "6eac9330-228d-4a9f-932a-67d40fbfa588",
+      "route_id": "e6bd4101-b44b-4faa-8d67-9288ac282a39",
+      "order_id": "49952399-c4aa-eac1-37dc-76fb0f17a300",
+      "sequence_number": 5,
+      "stop_type": "dropoff",
+      "planned_arrival_at": "2026-12-14T02:14:27Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "cbb9da20-06cf-4d19-bf82-6665d72b20e8",
+      "route_id": "e6bd4101-b44b-4faa-8d67-9288ac282a39",
+      "order_id": "e2257159-4720-771f-8ca8-181166d22876",
+      "sequence_number": 6,
+      "stop_type": "dropoff",
+      "planned_arrival_at": "2026-12-14T02:40:59Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "99db25cb-985a-4f94-8272-e0efc44a385f",
+      "route_id": "e6bd4101-b44b-4faa-8d67-9288ac282a39",
+      "order_id": "537390e5-0fcf-31ca-8e75-2fdf1ece615d",
+      "sequence_number": 7,
+      "stop_type": "pickup",
+      "planned_arrival_at": "2026-12-14T03:04:33Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "ef0b86d6-f1aa-471b-a702-8ec305d2b7e9",
+      "route_id": "e6bd4101-b44b-4faa-8d67-9288ac282a39",
+      "order_id": "3d93fd4c-804c-25d6-4aff-dcd13678bc8d",
+      "sequence_number": 8,
+      "stop_type": "pickup",
+      "planned_arrival_at": "2026-12-14T03:24:37Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "fdeb5ceb-3c11-40ff-b835-f7b0b9000dcc",
+      "route_id": "e6bd4101-b44b-4faa-8d67-9288ac282a39",
+      "order_id": "3d93fd4c-804c-25d6-4aff-dcd13678bc8d",
+      "sequence_number": 9,
+      "stop_type": "dropoff",
+      "planned_arrival_at": "2026-12-14T03:45:30Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "161467f0-464c-4316-8736-76b42282437c",
+      "route_id": "e6bd4101-b44b-4faa-8d67-9288ac282a39",
+      "order_id": "2db3997f-e396-39be-7a60-5a91330698a1",
+      "sequence_number": 10,
+      "stop_type": "pickup",
+      "planned_arrival_at": "2026-12-14T04:00:05Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "70fff407-0b54-4c66-83a1-552abe5a237a",
+      "route_id": "e6bd4101-b44b-4faa-8d67-9288ac282a39",
+      "order_id": "2db3997f-e396-39be-7a60-5a91330698a1",
+      "sequence_number": 11,
+      "stop_type": "dropoff",
+      "planned_arrival_at": "2026-12-14T04:55:08Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "5a5b5354-f694-40f0-88d8-d97c84315a12",
+      "route_id": "e6bd4101-b44b-4faa-8d67-9288ac282a39",
+      "order_id": "9556585e-a997-f351-754a-09cde5cfedfa",
+      "sequence_number": 12,
+      "stop_type": "pickup",
+      "planned_arrival_at": "2026-12-14T05:15:07Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "10b9c9af-533f-4959-a198-070c2269b4a0",
+      "route_id": "e6bd4101-b44b-4faa-8d67-9288ac282a39",
+      "order_id": "9556585e-a997-f351-754a-09cde5cfedfa",
+      "sequence_number": 13,
+      "stop_type": "dropoff",
+      "planned_arrival_at": "2026-12-14T05:50:42Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    },
+    {
+      "id": "4436fe0f-371f-4fa1-8a3f-e2d60037e5bc",
+      "route_id": "e6bd4101-b44b-4faa-8d67-9288ac282a39",
+      "order_id": "537390e5-0fcf-31ca-8e75-2fdf1ece615d",
+      "sequence_number": 14,
+      "stop_type": "dropoff",
+      "planned_arrival_at": "2026-12-14T06:08:01Z",
+      "actual_arrival_at": null,
+      "status": "pending"
+    }
+  ],
+  "unassigned": [
+    {
+      "order_id": "c6f87718-6d76-b07e-881e-d162ae2eb154",
+      "tracking_code": "TT-1000",
+      "reason": "deadline_passed"
+    },
+    {
+      "order_id": "14f4733f-3e7d-1bfb-c7a2-ea20b2f14c94",
+      "tracking_code": "TT-1001",
+      "reason": "too_many_boxes_for_any_truck"
+    },
+    {
+      "order_id": "2a3af4d4-6b0a-18e8-830e-07bc1e398f10",
+      "tracking_code": "TT-1002",
+      "reason": "missing_coordinates"
+    },
+    {
+      "order_id": "3b1287ff-f52d-df5d-6164-99c9e25a7605",
+      "tracking_code": "TT-1008",
+      "reason": "does_not_fit_on_time_capacity_or_hours"
+    },
+    {
+      "order_id": "482c9cbc-4343-5cc5-2eae-05cf96d0cc5f",
+      "tracking_code": "TT-1009",
+      "reason": "does_not_fit_on_time_capacity_or_hours"
+    },
+    {
+      "order_id": "99c94309-570d-c195-1c24-42f9298cb3a5",
+      "tracking_code": "TT-1012",
+      "reason": "does_not_fit_on_time_capacity_or_hours"
+    },
+    {
+      "order_id": "b12aa1f6-d42f-ddbb-7a86-f7a243c71b9a",
+      "tracking_code": "TT-1015",
+      "reason": "does_not_fit_on_time_capacity_or_hours"
+    },
+    {
+      "order_id": "87322e25-c215-a82a-06ec-41adea057543",
+      "tracking_code": "TT-1016",
+      "reason": "does_not_fit_on_time_capacity_or_hours"
+    },
+    {
+      "order_id": "e8c14743-7abe-c539-007d-1034d726c86b",
+      "tracking_code": "TT-1021",
+      "reason": "does_not_fit_on_time_capacity_or_hours"
+    },
+    {
+      "order_id": "70ac06ac-df70-3017-04c9-d78d82b33599",
+      "tracking_code": "TT-1028",
+      "reason": "does_not_fit_on_time_capacity_or_hours"
+    },
+    {
+      "order_id": "6da79a87-3d9a-8079-abd0-d7fb12926185",
+      "tracking_code": "TT-1033",
+      "reason": "does_not_fit_on_time_capacity_or_hours"
+    },
+    {
+      "order_id": "29acf1a5-7cbd-1f5a-e28a-f60465f42986",
+      "tracking_code": "TT-1035",
+      "reason": "does_not_fit_on_time_capacity_or_hours"
+    }
+  ],
+  "summary": {
+    "orders_considered": 33,
+    "orders_planned": 24,
+    "orders_unassigned": 12,
+    "trucks_used": 3,
+    "revenue_yen": 85750,
+    "km": 274.9
+  }
+}
