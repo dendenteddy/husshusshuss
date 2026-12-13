@@ -47,7 +47,7 @@ export default function Dashboard() {
   const now = Date.now();
 
   const kpis = useMemo(() => {
-    const todays = state.orders.filter((o) => o.deliverDate === today());
+    const todays = state.orders.filter((o) => o.deliverDate === (state.planDate ?? today()));
     return {
       total: todays.length,
       delivered: todays.filter((o) => o.status === 'delivered').length,
@@ -94,6 +94,7 @@ export default function Dashboard() {
           <NavItem href="#orders" icon="box" label="Orders" />
           <NavItem href="#routes" icon="route" label="Routes" />
           <NavItem href="#drivers" icon="users" label="Drivers" />
+          <NavItem href="/hq/plan" icon="route" label="Pickup plan" />
         </div>
         <div className="mt-auto flex flex-wrap gap-1 pt-4 lg:flex-col">
           <button
@@ -120,7 +121,7 @@ export default function Dashboard() {
         <div id="overview" className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-label uppercase text-muted">{new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
-            <h1 className="font-display text-title">Today’s deliveries</h1>
+            <h1 className="font-display text-title">{state.planDate && state.planDate !== today() ? `Deliveries for ${fmtDay(state.planDate)}` : 'Today’s deliveries'}</h1>
           </div>
           <div className="flex flex-wrap gap-2">
             <Button
@@ -142,7 +143,7 @@ export default function Dashboard() {
 
         {/* KPIs */}
         <div className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-5">
-          <Kpi label="Orders today" value={String(kpis.total)} />
+          <Kpi label="Orders" value={String(kpis.total)} />
           <Kpi label="Delivered" value={`${kpis.delivered}/${kpis.total}`} />
           <Kpi label="Due in 2 hours" value={String(kpis.dueSoon)} tone={kpis.dueSoon ? 'accent' : undefined} />
           <Kpi label="Unassigned" value={String(kpis.unassigned)} />
@@ -324,7 +325,7 @@ function Kpi({ label, value, tone }: { label: string; value: string; tone?: 'acc
 function DriverCard({ d, stops, onMessage, onDelay }: { d: Driver; stops: Order[]; onMessage: () => void; onDelay: () => void }) {
   const done = stops.filter((o) => !isOpen(o)).length;
   const next = stops.find(isOpen);
-  const hours = d.clockedInAt ? (Date.now() - new Date(d.clockedInAt).getTime()) / 3600e3 : 0;
+  const hours = d.clockedInAt ? Math.max(0, (Date.now() - new Date(d.clockedInAt).getTime()) / 3600e3) : 0;
   return (
     <article className="rounded-md border border-line bg-surface p-4">
       <div className="mb-3 flex items-start justify-between gap-2">

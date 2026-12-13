@@ -58,6 +58,9 @@ export type State = {
   routes: Record<string, string[]>;
   messages: Message[];
   session: { hq: string | null; driver: string | null };
+  /** Which version of the data file is loaded, and the day it plans. */
+  planVersion?: string;
+  planDate?: string;
   /** Next order number. */
   seq: number;
 };

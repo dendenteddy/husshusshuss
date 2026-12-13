@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { DEPOT, placeFor, seedState } from './data';
+import { fromModel } from './model-sync';
 import type { Driver, Order, Party, Size, Slot, State, Channel, Message } from './types';
 import { supabase, isSupabase } from './supabase';
 
@@ -99,6 +100,22 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       localStorage.setItem(KEY, JSON.stringify(state));
     } catch {}
   }, [state, ready]);
+
+  // Load the model's data, and again whenever data/my_input.json changes (local development).
+  useEffect(() => {
+    if (!ready) return;
+    const sync = async () => {
+      try {
+        const data = await (await fetch('/api/plan', { cache: 'no-store' })).json();
+        if (!data || data.error || data.version === stateRef.current.planVersion) return;
+        const next = fromModel(data);
+        if (next) setState((s) => ({ ...s, ...next }));
+      } catch {} // keep what is on screen and try again
+    };
+    sync();
+    const id = setInterval(sync, 3000);
+    return () => clearInterval(id);
+  }, [ready]);
 
   const set = useCallback((fn: (s: State) => State) => setState((s) => fn(s)), []);
   const patchOrder = (s: State, id: string, fn: (o: Order) => Order): State => ({

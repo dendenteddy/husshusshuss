@@ -1,9 +1,6 @@
-import { execFile } from 'child_process';
-import { readFile, stat } from 'fs/promises';
-import path from 'path';
-import { promisify } from 'util';
 import Link from 'next/link';
 import { AutoRefresh } from './AutoRefresh';
+import { INPUT, loadPlan } from '@/lib/plan-server';
 
 // Save data/my_input.json and this page re-runs the model and updates itself.
 // Local development only: it needs the .venv folder on this computer.
@@ -29,38 +26,9 @@ type Plan = {
 const time = (iso: string) =>
   new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Tokyo' });
 
-const INPUT = path.join('data', 'my_input.json');
-const run = promisify(execFile);
-let lastRun = 0; // save time of the input we last ran
-let running: Promise<void> | null = null;
-let error = '';
-
-/** Runs the model if the input file was saved after the current plan was made. */
-async function replanIfChanged() {
-  if (process.env.NODE_ENV === 'production') return;
-  const saved = async (file: string) => (await stat(file).catch(() => null))?.mtimeMs ?? 0;
-  const input = await saved(INPUT);
-  if (!running && input > lastRun && input > (await saved(path.join('output', 'plan.json')))) {
-    lastRun = input;
-    running = run(path.join('.venv', 'bin', 'python'), ['main.py', INPUT], { timeout: 60_000 })
-      .then(() => { error = ''; })
-      .catch((e) => { error = String(e.stderr || e.message).trim().split('\n').pop() ?? 'unknown error'; })
-      .finally(() => { running = null; });
-  }
-  await running;
-}
-
-async function loadPlan(): Promise<Plan | null> {
-  try {
-    return JSON.parse(await readFile(path.join(process.cwd(), 'output', 'plan.json'), 'utf8'));
-  } catch {
-    return null;
-  }
-}
-
 export default async function PlanPage() {
-  await replanIfChanged();
-  const plan = await loadPlan();
+  const { plan: data, error } = await loadPlan();
+  const plan = data as Plan | null;
   return (
     <main className="mx-auto max-w-5xl p-6">
       <Link href="/hq" className="text-label text-brand">← Dashboard</Link>
